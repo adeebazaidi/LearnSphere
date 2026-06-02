@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LearnSphere Academy — Empowering Students Through Smart Learning</title>
+  <meta name="description" content="LearnSphere Academy is an online learning platform helping students develop academic, technical, and career-oriented skills through interactive courses and expert mentorship." />
+  <meta name="keywords" content="online learning, courses, web development, AI, data science, cybersecurity, mentorship, education" />
+  <meta property="og:title" content="LearnSphere Academy — Smart Online Learning" />
+  <meta property="og:description" content="Learn in-demand skills from industry experts anytime, anywhere." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .success-stories { background: linear-gradient(180deg, #F9FAFB 0%, #FFFFFF 100%); }
+    .success-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .success-card { background: #fff; border-radius: 20px; overflow: hidden; border: 1px solid #E5E7EB; transition: all 0.3s ease; }
+    .success-card:hover { transform: translateY(-8px); box-shadow: 0 10px 40px rgba(37,99,235,0.18); }
+    .success-card-bg { height: 120px; background: linear-gradient(135deg, #2563EB, #7C3AED); display: flex; align-items: center; justify-content: center; font-size: 3rem; }
+    .success-card-body { padding: 24px; }
+    .success-card-body h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .success-outcome { display: inline-block; background: #D1FAE5; color: #065F46; padding: 4px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-bottom: 10px; }
+    .success-card-body p { font-size: 0.875rem; color: #6B7280; }
+    @media (max-width: 768px) { .success-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo" aria-label="LearnSphere Academy Home">
+          <div class="logo-icon">L</div>
+          <span class="logo-text">Learn<span>Sphere</span></span>
+        </a>
+
+        <ul class="navbar-menu" role="menubar">
+          <li role="none"><a href="index.html" class="nav-link active" role="menuitem">Home</a></li>
+          <li role="none"><a href="about.html" class="nav-link" role="menuitem">About</a></li>
+          <li role="none"><a href="courses.html" class="nav-link" role="menuitem">Courses</a></li>
+          <li role="none"><a href="#why-us" class="nav-link" role="menuitem">Why Us</a></li>
+          <li role="none"><a href="#testimonials" class="nav-link" role="menuitem">Testimonials</a></li>
+          <li role="none"><a href="contact.html" class="nav-link" role="menuitem">Contact</a></li>
+        </ul>
+
+        <div class="navbar-actions">
+          <button class="search-btn" id="searchToggle" aria-label="Search courses">
+            <i class="fas fa-search"></i>
+          </button>
+          <a href="courses.html" class="btn btn-secondary btn-sm">Browse Courses</a>
+          <a href="#newsletter" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+
+        <button class="hamburger" id="hamburger" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile Navigation">
+    <a href="index.html" class="mobile-nav-link active">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About Us</a>
+    <a href="courses.html" class="mobile-nav-link">📚 Courses</a>
+    <a href="#why-us" class="mobile-nav-link">⭐ Why Choose Us</a>
+    <a href="#testimonials" class="mobile-nav-link">💬 Testimonials</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+    <div class="mobile-nav-actions">
+      <a href="courses.html" class="btn btn-secondary" style="justify-content:center;">Browse Courses</a>
+      <a href="#newsletter" class="btn btn-primary" style="justify-content:center;">Get Started Free</a>
+    </div>
+  </nav>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search">
+    <div class="search-box">
+      <i class="fas fa-search" style="color:#9CA3AF;padding-left:8px;"></i>
+      <input type="text" id="searchInput" placeholder="Search courses, topics, skills..." aria-label="Search input" />
+      <button class="search-close" id="searchClose" aria-label="Close search">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero" aria-labelledby="hero-heading">
+    <div class="hero-bg-orb hero-bg-orb-1"></div>
+    <div class="hero-bg-orb hero-bg-orb-2"></div>
+    <div class="hero-bg-orb hero-bg-orb-3"></div>
+
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="dot"></span>
+            🎓 #1 Rated EdTech Platform 2024
+          </div>
+
+          <h1 class="hero-title" id="hero-heading">
+            Empowering Students Through
+            <span class="highlight"> Smart Learning</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Learn in-demand skills from industry experts anytime, anywhere. Join over 10,000 students already transforming their careers.
+          </p>
+
+          <div class="hero-actions">
+            <a href="courses.html" class="btn btn-primary btn-lg" id="exploreCoursesBtn">
+              <i class="fas fa-compass"></i>
+              Explore Courses
+            </a>
+            <a href="about.html" class="btn btn-outline-white btn-lg" id="getStartedBtn">
+              <i class="fas fa-play-circle"></i>
+              Learn More
+            </a>
+          </div>
+
+          <div class="hero-social-proof">
+            <div class="avatar-stack">
+              <div class="avatar">JK</div>
+              <div class="avatar">SA</div>
+              <div class="avatar">MR</div>
+              <div class="avatar">PL</div>
+            </div>
+            <p class="social-text">
+              <strong>10,000+</strong> students already enrolled
+            </p>
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <div class="hero-img-wrapper">
+            <img src="images/hero_banner.png" alt="Students learning online at LearnSphere Academy" />
+          </div>
+
+          <div class="hero-float-card hero-float-card-1">
+            <div class="float-icon float-icon-green">🏆</div>
+            <div class="float-content">
+              <div class="number">95%</div>
+              <div class="label">Satisfaction Rate</div>
+            </div>
+          </div>
+
+          <div class="hero-float-card hero-float-card-2">
+            <div class="float-icon float-icon-blue">📈</div>
+            <div class="float-content">
+              <div class="number">3x Faster</div>
+              <div class="label">Career Growth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS SECTION ===== -->
+  <section class="stats" aria-label="Platform Statistics">
+    <div class="container">
+      <div class="stats-inner">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-target="10000" data-suffix="+" id="stat1">10,000+</span>
+          <span class="stat-label">Happy Students</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number" data-target="100" data-suffix="+" id="stat2">100+</span>
+          <span class="stat-label">Expert Courses</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number" data-target="50" data-suffix="+" id="stat3">50+</span>
+          <span class="stat-label">Expert Mentors</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-3">
+          <span class="stat-number" data-target="95" data-suffix="%" id="stat4">95%</span>
+          <span class="stat-label">Student Satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED COURSES ===== -->
+  <section class="section-padding" id="featured-courses" aria-labelledby="courses-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-primary"><i class="fas fa-star"></i> Featured Courses</span>
+        <h2 id="courses-heading">Learn the Skills That <span class="text-gradient">Shape the Future</span></h2>
+        <p>Explore our most popular courses crafted by industry experts and designed for real-world impact.</p>
+      </div>
+
+      <div class="courses-grid">
+
+        <!-- Course 1: Web Development -->
+        <article class="course-card reveal" data-category="tech">
+          <div class="course-card-img">
+            <img src="images/course_icons.png" alt="Web Development Course" />
+            <span class="course-category-badge badge-tech">Tech</span>
+          </div>
+          <div class="course-card-body">
+            <h3>Full-Stack Web Development</h3>
+            <p>Master HTML, CSS, JavaScript, React, Node.js and build production-ready web applications from scratch.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-clock"></i></span>
+                <span>12 Weeks</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <span style="margin-left:4px;">Intermediate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="rating-text">4.9 (2.1k reviews)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-webdev">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- Course 2: Python -->
+        <article class="course-card reveal reveal-delay-1" data-category="tech">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6);display:flex;align-items:center;justify-content:center;font-size:4rem;">
+            🐍
+          </div>
+          <div class="course-card-body">
+            <h3>Python Programming Masterclass</h3>
+            <p>From beginner basics to advanced OOP, automation, and scripting. Python skills for every developer's toolkit.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-clock"></i></span>
+                <span>8 Weeks</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Beginner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="rating-text">4.8 (1.8k reviews)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-python">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- Course 3: AI & ML -->
+        <article class="course-card reveal reveal-delay-2" data-category="ai">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:4rem;">
+            🤖
+          </div>
+          <div class="course-card-body">
+            <h3>AI & Machine Learning</h3>
+            <p>Dive into neural networks, deep learning, NLP, and computer vision. Build intelligent systems that learn from data.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-clock"></i></span>
+                <span>16 Weeks</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <span style="margin-left:4px;">Advanced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="rating-text">4.9 (3.2k reviews)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-ai">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- Course 4: Data Science -->
+        <article class="course-card reveal" data-category="data">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#065F46,#059669);display:flex;align-items:center;justify-content:center;font-size:4rem;">
+            📊
+          </div>
+          <div class="course-card-body">
+            <h3>Data Science & Analytics</h3>
+            <p>Master pandas, NumPy, data visualization, statistical analysis, and storytelling with data to make impactful decisions.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-clock"></i></span>
+                <span>10 Weeks</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Intermediate</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="rating-text">4.7 (1.5k reviews)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-data">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- Course 5: Cyber Security -->
+        <article class="course-card reveal reveal-delay-1" data-category="security">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#92400E,#D97706);display:flex;align-items:center;justify-content:center;font-size:4rem;">
+            🛡️
+          </div>
+          <div class="course-card-body">
+            <h3>Cyber Security Fundamentals</h3>
+            <p>Learn ethical hacking, network security, penetration testing, and how to protect systems from modern threats.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-clock"></i></span>
+                <span>14 Weeks</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot filled"></div>
+                  <span style="margin-left:4px;">Advanced</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="rating-text">4.8 (980 reviews)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-cyber">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- Course 6: Digital Marketing -->
+        <article class="course-card reveal reveal-delay-2" data-category="marketing">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#9D174D,#EC4899);display:flex;align-items:center;justify-content:center;font-size:4rem;">
+            📣
+          </div>
+          <div class="course-card-body">
+            <h3>Digital Marketing Mastery</h3>
+            <p>SEO, social media, content marketing, Google Ads, email campaigns — become a complete digital marketing expert.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-clock"></i></span>
+                <span>8 Weeks</span>
+              </div>
+              <div class="course-meta-item">
+                <span class="icon"><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div>
+                  <div class="diff-dot"></div>
+                  <div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Beginner</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span class="rating-text">4.6 (1.2k reviews)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-marketing">Enroll Now</button>
+          </div>
+        </article>
+
+      </div>
+
+      <div style="text-align:center;margin-top:48px;" class="reveal">
+        <a href="courses.html" class="btn btn-secondary btn-lg">
+          <i class="fas fa-th-large"></i>
+          View All 100+ Courses
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SUCCESS STORIES ===== -->
+  <section class="section-padding success-stories" aria-labelledby="success-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-primary">🌟 Success Stories</span>
+        <h2 id="success-heading">Students Who <span class="text-gradient">Changed Their Lives</span></h2>
+        <p>Real outcomes from real students. See how LearnSphere Academy is transforming careers worldwide.</p>
+      </div>
+
+      <div class="success-grid">
+        <div class="success-card reveal">
+          <div class="success-card-bg">💻</div>
+          <div class="success-card-body">
+            <h3>Aisha Patel — Web Developer</h3>
+            <span class="success-outcome">↑ 85% Salary Increase</span>
+            <p>"I went from a graphic designer to a full-stack developer in 6 months. The hands-on projects made all the difference. I'm now working at a top tech startup!"</p>
+          </div>
+        </div>
+        <div class="success-card reveal reveal-delay-1">
+          <div class="success-card-bg" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">🤖</div>
+          <div class="success-card-body">
+            <h3>Marcus Johnson — ML Engineer</h3>
+            <span class="success-outcome">🚀 Landed $120k Job</span>
+            <p>"The AI & ML course at LearnSphere was exactly what I needed. The mentors are exceptional. I got hired at a Fortune 500 company 3 months after completing it!"</p>
+          </div>
+        </div>
+        <div class="success-card reveal reveal-delay-2">
+          <div class="success-card-bg" style="background:linear-gradient(135deg,#065F46,#059669);">📊</div>
+          <div class="success-card-body">
+            <h3>Sofia Martinez — Data Analyst</h3>
+            <span class="success-outcome">🎯 Promoted in 4 Months</span>
+            <p>"I always feared data science, but LearnSphere made it approachable and fun. I was promoted to Lead Data Analyst just 4 months after my course!"</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== WHY CHOOSE US ===== -->
+  <section class="why-us section-padding" id="why-us" aria-labelledby="why-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-blue"><i class="fas fa-check-circle"></i> Why LearnSphere</span>
+        <h2 id="why-heading">Everything You Need to <span class="text-gradient">Succeed</span></h2>
+        <p>We go beyond teaching. We equip you with the tools, support, and confidence to excel in your career.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon feature-icon-1">👨‍🏫</div>
+          <h3>Expert Instructors</h3>
+          <p>Learn from industry veterans with 10+ years of real-world experience at top companies like Google, Microsoft, and Amazon.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon feature-icon-2">🎯</div>
+          <h3>Industry-Relevant Curriculum</h3>
+          <p>Our curriculum is co-designed with industry partners and updated quarterly to match the latest job market demands.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon feature-icon-3">🛠️</div>
+          <h3>Hands-On Projects</h3>
+          <p>Every course includes real-world projects and assignments that you can showcase in your portfolio to impress employers.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon feature-icon-4">🎓</div>
+          <h3>Verified Certifications</h3>
+          <p>Earn industry-recognized certificates upon completion, shareable on LinkedIn and accepted by 500+ hiring partners.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-1">
+          <div class="feature-icon feature-icon-5">⏰</div>
+          <h3>Flexible Learning</h3>
+          <p>Study at your own pace with lifetime access to course content. Learn on your schedule, on any device, from anywhere.</p>
+        </div>
+        <div class="feature-card reveal reveal-delay-2">
+          <div class="feature-icon feature-icon-6">🚀</div>
+          <h3>Career Guidance</h3>
+          <p>Get resume reviews, mock interviews, job placement assistance, and direct connections with our hiring partner network.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials section-padding" id="testimonials" aria-labelledby="testimonials-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge" style="background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.9);border:1px solid rgba(255,255,255,0.2);">
+          <i class="fas fa-heart"></i> Student Love
+        </span>
+        <h2 id="testimonials-heading">What Our Students <span style="background:linear-gradient(135deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Say About Us</span></h2>
+        <p>Join thousands of learners who have transformed their careers with LearnSphere Academy.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"LearnSphere completely changed my career trajectory. The instructors are world-class, the projects are practical, and the community is incredibly supportive. Worth every penny!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JK</div>
+            <div>
+              <div class="author-name">James Kimani</div>
+              <div class="author-role">Software Engineer @ Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"I enrolled in the Data Science course as a complete beginner. Within 3 months, I had a job offer as a Junior Data Analyst. The curriculum is perfectly structured for career changers."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SA</div>
+            <div>
+              <div class="author-name">Sarah Ahmed</div>
+              <div class="author-role">Data Analyst @ Deloitte</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"The AI & ML program was incredible. The mentorship sessions helped me solve real problems, and the certificate got me noticed by top recruiters. Best investment of my life!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MR</div>
+            <div>
+              <div class="author-name">Miguel Ramirez</div>
+              <div class="author-role">ML Engineer @ Tesla</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"Flexible schedule, amazing instructors, and real projects that build your portfolio. I completed the Web Dev course while working full-time. Got hired as a React developer 2 weeks after graduating!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PL</div>
+            <div>
+              <div class="author-name">Priya Lakhani</div>
+              <div class="author-role">Frontend Developer @ Airbnb</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"The Cyber Security course gave me the confidence to pursue ethical hacking professionally. The instructors share real attack scenarios, which makes the learning incredibly valuable."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RC</div>
+            <div>
+              <div class="author-name">Ryan Chen</div>
+              <div class="author-role">Security Analyst @ CrowdStrike</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"The career support at LearnSphere is unmatched. My resume was completely overhauled by their career team, and I received 5 job interviews within a month of finishing my course!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">FO</div>
+            <div>
+              <div class="author-name">Fatima Osei</div>
+              <div class="author-role">Digital Marketing Lead @ Spotify</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ SECTION ===== -->
+  <section class="faq section-padding" id="faq" aria-labelledby="faq-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-primary"><i class="fas fa-question-circle"></i> FAQ</span>
+        <h2 id="faq-heading">Frequently Asked <span class="text-gradient">Questions</span></h2>
+        <p>Everything you need to know about learning at LearnSphere Academy.</p>
+      </div>
+
+      <div class="faq-grid">
+        <div class="faq-item reveal" id="faq-1">
+          <div class="faq-question">
+            <h4>How do I enroll in a course?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Simply click "Enroll Now" on any course page, create your free account, and complete the checkout process. You'll get instant access to all course materials, including videos, projects, and mentor sessions.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-1" id="faq-2">
+          <div class="faq-question">
+            <h4>Are the certificates industry-recognized?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes! Our certificates are recognized by 500+ hiring partners including top tech companies. Each certificate includes a unique verification link that employers can use to verify your credentials on LinkedIn and our verification portal.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" id="faq-3">
+          <div class="faq-question">
+            <h4>How long do I have access to the course?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>You get lifetime access to all course materials once enrolled. This includes all future updates to the course content, new video lessons, and downloadable resources. Learn at your own pace, forever.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-1" id="faq-4">
+          <div class="faq-question">
+            <h4>Is there a money-back guarantee?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Absolutely! We offer a 30-day, no-questions-asked money-back guarantee. If you're not satisfied with the course for any reason within 30 days of purchase, we'll provide a full refund. Your satisfaction is our priority.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" id="faq-5">
+          <div class="faq-question">
+            <h4>Can I learn if I have no prior experience?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Many of our courses are designed for complete beginners. Each course clearly indicates its required level (Beginner, Intermediate, or Advanced), so you can find the perfect starting point. Our beginner courses assume zero prior knowledge.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-1" id="faq-6">
+          <div class="faq-question">
+            <h4>What support is available during the course?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>You'll have access to 1-on-1 mentor sessions, a dedicated student community forum, live Q&A webinars, and 24/7 chat support. Our average response time is under 2 hours for any technical or learning-related queries.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal" id="faq-7">
+          <div class="faq-question">
+            <h4>Are there group or corporate plans available?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes! We offer team plans for 5+ learners and enterprise solutions for organizations. Corporate plans include progress dashboards, custom learning paths, dedicated account managers, and bulk pricing discounts up to 40%.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal reveal-delay-1" id="faq-8">
+          <div class="faq-question">
+            <h4>Do you offer job placement assistance?</h4>
+            <button class="faq-toggle" aria-label="Toggle answer"><i class="fas fa-plus"></i></button>
+          </div>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">
+              <p>Yes, our Career Services team provides resume reviews, LinkedIn profile optimization, mock interview practice, and direct referrals to our network of 500+ hiring partners. 78% of our graduates receive job offers within 90 days of completion.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== BLOG PREVIEW ===== -->
+  <section class="blog section-padding" id="blog" aria-labelledby="blog-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-blue"><i class="fas fa-newspaper"></i> Learning Resources</span>
+        <h2 id="blog-heading">Insights from Our <span class="text-gradient">Expert Community</span></h2>
+        <p>Stay updated with the latest trends, tips, and career advice from our expert instructors.</p>
+      </div>
+
+      <div class="blog-grid">
+        <article class="blog-card reveal">
+          <div class="blog-card-img">
+            <img src="images/blog_thumbnails.png" alt="Blog post about coding" />
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Tech Trends</span>
+              <span class="blog-date">May 28, 2026</span>
+            </div>
+            <h3>10 Must-Know Web Development Trends for 2026</h3>
+            <p>From AI-powered coding assistants to edge computing — here are the trends every developer must be aware of this year.</p>
+            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="blog-card reveal reveal-delay-1">
+          <div class="blog-card-img" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:4rem;height:200px;">
+            🧠
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-meta">
+              <span class="blog-tag">AI & ML</span>
+              <span class="blog-date">May 22, 2026</span>
+            </div>
+            <h3>How AI is Revolutionizing Online Education in 2026</h3>
+            <p>Discover how artificial intelligence is personalizing learning experiences and making quality education accessible to everyone globally.</p>
+            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+
+        <article class="blog-card reveal reveal-delay-2">
+          <div class="blog-card-img" style="background:linear-gradient(135deg,#065F46,#10B981);display:flex;align-items:center;justify-content:center;font-size:4rem;height:200px;">
+            💼
+          </div>
+          <div class="blog-card-body">
+            <div class="blog-meta">
+              <span class="blog-tag">Career</span>
+              <span class="blog-date">May 15, 2026</span>
+            </div>
+            <h3>The Ultimate Guide to Landing Your First Tech Job</h3>
+            <p>From building a standout portfolio to acing technical interviews — your complete roadmap to breaking into the tech industry in 2026.</p>
+            <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter section-padding" id="newsletter" aria-labelledby="newsletter-heading">
+    <div class="container">
+      <div class="newsletter-inner reveal">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);margin-bottom:20px;">📬 Stay Updated</span>
+        <h2 id="newsletter-heading">Get Free Learning Resources Delivered Weekly</h2>
+        <p>Join 10,000+ learners receiving course recommendations, career tips, and exclusive scholarship opportunities every week.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address..." aria-label="Email address for newsletter" required />
+          <button type="submit" class="btn">Subscribe Free</button>
+        </form>
+        <p style="font-size:0.8rem;color:rgba(255,255,255,0.6);margin-top:12px;margin-bottom:0;">
+          No spam, ever. Unsubscribe anytime. 🔒 Privacy protected.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer" aria-label="Site Footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo" style="margin-bottom:0;">
+            <div class="logo-icon">L</div>
+            <span class="logo-text" style="color:white;">Learn<span>Sphere</span></span>
+          </a>
+          <p>Empowering students worldwide through smart, accessible, and expert-led education. Your journey to a better career starts here.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> About Us</a></li>
+            <li><a href="courses.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> All Courses</a></li>
+            <li><a href="#why-us"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Why Choose Us</a></li>
+            <li><a href="#testimonials"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Testimonials</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Course Categories</h4>
+          <ul class="footer-links">
+            <li><a href="courses.html"><i class="fas fa-code" style="font-size:0.75rem;"></i> Web Development</a></li>
+            <li><a href="courses.html"><i class="fab fa-python" style="font-size:0.75rem;"></i> Python Programming</a></li>
+            <li><a href="courses.html"><i class="fas fa-brain" style="font-size:0.75rem;"></i> AI & Machine Learning</a></li>
+            <li><a href="courses.html"><i class="fas fa-chart-bar" style="font-size:0.75rem;"></i> Data Science</a></li>
+            <li><a href="courses.html"><i class="fas fa-shield-alt" style="font-size:0.75rem;"></i> Cyber Security</a></li>
+            <li><a href="courses.html"><i class="fas fa-bullhorn" style="font-size:0.75rem;"></i> Digital Marketing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p class="footer-newsletter-desc">Get weekly tips, course updates, and exclusive offers delivered to your inbox.</p>
+          <form class="footer-newsletter-form" id="footerNewsletter" novalidate>
+            <input type="email" id="footerEmail" placeholder="Your email..." aria-label="Footer newsletter email" required />
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 LearnSphere Academy. All rights reserved. Made with ❤️ for learners worldwide.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

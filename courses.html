@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Courses — LearnSphere Academy</title>
+  <meta name="description" content="Browse 100+ expert-led online courses in Web Development, AI, Data Science, Cyber Security, Digital Marketing, and more at LearnSphere Academy." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .courses-hero-search { display: flex; gap: 12px; max-width: 500px; margin: 24px auto 0; }
+    .courses-hero-search input { flex: 1; padding: 14px 20px; border: none; border-radius: 999px; font-size: 0.95rem; outline: none; }
+    .courses-hero-search button { padding: 14px 24px; background: var(--gradient-primary); color: white; border: none; border-radius: 999px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .course-count { text-align: center; margin-bottom: 16px; color: var(--gray-500); font-size: 0.9rem; }
+    .learning-path { background: linear-gradient(135deg, #EFF6FF, #F5F3FF); border-radius: 20px; padding: 40px; margin-bottom: 60px; border: 1px solid rgba(37,99,235,0.1); }
+    .learning-path h3 { margin-bottom: 8px; }
+    .learning-path p { font-size: 0.95rem; }
+    .path-steps { display: flex; gap: 16px; margin-top: 24px; flex-wrap: wrap; }
+    .path-step { display: flex; align-items: center; gap: 10px; padding: 12px 18px; background: white; border-radius: 999px; border: 1px solid #E5E7EB; font-size: 0.875rem; font-weight: 500; color: var(--gray-700); }
+    .path-step .step-num { width: 24px; height: 24px; background: var(--gradient-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .path-arrow { color: var(--gray-300); align-self: center; font-size: 1.2rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <div class="logo-icon">L</div>
+          <span class="logo-text">Learn<span>Sphere</span></span>
+        </a>
+        <ul class="navbar-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+          <li><a href="courses.html" class="nav-link active">Courses</a></li>
+          <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="index.html#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="search-btn" id="searchToggle" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <a href="#" class="btn btn-secondary btn-sm">Sign In</a>
+          <a href="#" class="btn btn-primary btn-sm">Join Free</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link">ℹ️ About Us</a>
+    <a href="courses.html" class="mobile-nav-link active">📚 Courses</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+    <div class="mobile-nav-actions">
+      <a href="#" class="btn btn-secondary" style="justify-content:center;">Sign In</a>
+      <a href="#" class="btn btn-primary" style="justify-content:center;">Join Free</a>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <i class="fas fa-search" style="color:#9CA3AF;padding-left:8px;"></i>
+      <input type="text" id="searchInput" placeholder="Search courses, topics, skills..." />
+      <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" aria-labelledby="courses-hero-heading">
+    <div class="hero-bg-orb hero-bg-orb-1"></div>
+    <div class="hero-bg-orb hero-bg-orb-2"></div>
+    <div class="container">
+      <div class="page-hero-content reveal">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);margin-bottom:20px;">
+          <i class="fas fa-book-open"></i> 100+ Courses Available
+        </span>
+        <h1 id="courses-hero-heading">Explore Our <span style="background:linear-gradient(135deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Course Library</span></h1>
+        <p>Discover expert-led courses across technology, business, and creative fields. Start learning at your own pace.</p>
+        <div class="courses-hero-search">
+          <input type="text" id="courseSearchInput" placeholder="Search any course..." aria-label="Search courses" />
+          <button id="courseSearchBtn">Search</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COURSES SECTION ===== -->
+  <section class="section-padding" aria-labelledby="all-courses-heading">
+    <div class="container">
+
+      <!-- Learning Path Recommendation -->
+      <div class="learning-path reveal">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+          <div>
+            <span class="badge badge-primary" style="margin-bottom:12px;">🗺️ Recommended Learning Path</span>
+            <h3>Start Your Tech Career Journey</h3>
+            <p>New to tech? Follow this proven path taken by 3,000+ successful career changers.</p>
+            <div class="path-steps">
+              <div class="path-step"><div class="step-num">1</div> Python Basics</div>
+              <span class="path-arrow">→</span>
+              <div class="path-step"><div class="step-num">2</div> Data Structures</div>
+              <span class="path-arrow">→</span>
+              <div class="path-step"><div class="step-num">3</div> Web Development</div>
+              <span class="path-arrow">→</span>
+              <div class="path-step"><div class="step-num">4</div> Specialization</div>
+              <span class="path-arrow">→</span>
+              <div class="path-step"><div class="step-num">5</div> 🎓 Job Ready!</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="followPathBtn" style="align-self:center;">Follow This Path</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="course-filters reveal" role="group" aria-label="Course category filters">
+        <button class="filter-btn active" data-filter="all" id="filter-all">All Courses</button>
+        <button class="filter-btn" data-filter="tech" id="filter-tech">💻 Tech & Dev</button>
+        <button class="filter-btn" data-filter="ai" id="filter-ai">🤖 AI & ML</button>
+        <button class="filter-btn" data-filter="data" id="filter-data">📊 Data Science</button>
+        <button class="filter-btn" data-filter="security" id="filter-security">🛡️ Cyber Security</button>
+        <button class="filter-btn" data-filter="marketing" id="filter-marketing">📣 Marketing</button>
+        <button class="filter-btn" data-filter="skills" id="filter-skills">🗣️ Soft Skills</button>
+        <button class="filter-btn" data-filter="career" id="filter-career">💼 Career</button>
+      </div>
+
+      <p class="course-count" id="courseCount">Showing all <strong>8</strong> courses</p>
+
+      <div class="courses-grid" id="coursesGrid">
+
+        <!-- 1: Web Development -->
+        <article class="course-card reveal" data-category="tech" id="course-webdev">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#1E3A8A,#2563EB);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            💻
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-tech">Tech</span>
+            <h3>Full-Stack Web Development</h3>
+            <p>Master HTML, CSS, JavaScript, React, Node.js, Express, and MongoDB. Build complete, production-ready web applications and deploy them to the cloud.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>12 Weeks • 120 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>4,200 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot filled"></div>
+                  <span style="margin-left:4px;">Intermediate</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.9 (2.1k)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c1">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 2: Python -->
+        <article class="course-card reveal reveal-delay-1" data-category="tech" id="course-python">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#1E3A8A,#3B82F6);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            🐍
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-tech">Tech</span>
+            <h3>Python Programming Masterclass</h3>
+            <p>From beginner basics to advanced OOP, automation, scripting, web scraping, and API development. The most comprehensive Python course available.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>8 Weeks • 80 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>3,800 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Beginner</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.8 (1.8k)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c2">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 3: AI & ML -->
+        <article class="course-card reveal reveal-delay-2" data-category="ai" id="course-ai">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            🤖
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-ai">AI & ML</span>
+            <h3>Artificial Intelligence & Machine Learning</h3>
+            <p>Neural networks, deep learning, NLP, computer vision, and reinforcement learning. Build AI systems from scratch using Python, TensorFlow, and PyTorch.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>16 Weeks • 160 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>5,100 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot filled"></div>
+                  <span style="margin-left:4px;">Advanced</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.9 (3.2k)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c3">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 4: Data Science -->
+        <article class="course-card reveal" data-category="data" id="course-data">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#065F46,#059669);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            📊
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-data">Data</span>
+            <h3>Data Science & Analytics</h3>
+            <p>Master pandas, NumPy, Matplotlib, SQL, statistical analysis, machine learning fundamentals, and data storytelling to make business impact with data.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>10 Weeks • 100 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>3,200 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Intermediate</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.7 (1.5k)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c4">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 5: Cyber Security -->
+        <article class="course-card reveal reveal-delay-1" data-category="security" id="course-security">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#92400E,#D97706);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            🛡️
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-security">Security</span>
+            <h3>Cyber Security & Ethical Hacking</h3>
+            <p>Learn penetration testing, network security, vulnerability assessment, cryptography, and how to defend against modern cyber threats and attacks.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>14 Weeks • 140 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>2,400 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot filled"></div>
+                  <span style="margin-left:4px;">Advanced</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.8 (980)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c5">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 6: Digital Marketing -->
+        <article class="course-card reveal reveal-delay-2" data-category="marketing" id="course-marketing">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#9D174D,#EC4899);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            📣
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-marketing">Marketing</span>
+            <h3>Digital Marketing Mastery</h3>
+            <p>SEO, Google Ads, social media marketing, content strategy, email campaigns, analytics, and conversion optimization. Become a complete digital marketer.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>8 Weeks • 70 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>2,800 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Beginner</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.6 (1.2k)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c6">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 7: Communication Skills -->
+        <article class="course-card reveal" data-category="skills" id="course-comm">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#0369A1,#06B6D4);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            🗣️
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge badge-skills">Soft Skills</span>
+            <h3>Professional Communication Skills</h3>
+            <p>Master business writing, public speaking, active listening, presentation skills, and cross-cultural communication for professional excellence.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>6 Weeks • 50 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>1,900 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div>
+                  <span style="margin-left:4px;">Beginner</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.7 (890)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c7">Enroll Now</button>
+          </div>
+        </article>
+
+        <!-- 8: Career Development -->
+        <article class="course-card reveal reveal-delay-1" data-category="career" id="course-career">
+          <div class="course-card-img" style="background:linear-gradient(135deg,#5B21B6,#8B5CF6);display:flex;align-items:center;justify-content:center;font-size:5rem;">
+            💼
+          </div>
+          <div class="course-card-body">
+            <span class="course-category-badge" style="background:#F3E8FF;color:#6D28D9;">Career</span>
+            <h3>Career Development Bootcamp</h3>
+            <p>Resume writing, LinkedIn optimization, interview preparation, salary negotiation, networking strategies, and personal branding for career success.</p>
+            <div class="course-meta">
+              <div class="course-meta-item">
+                <span><i class="fas fa-clock"></i></span>
+                <span>4 Weeks • 40 hrs</span>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-users"></i></span>
+                <span>3,500 enrolled</span>
+              </div>
+            </div>
+            <div class="course-meta" style="border-top:none;padding-top:0;margin-top:-8px;margin-bottom:16px;">
+              <div class="course-meta-item">
+                <span><i class="fas fa-signal"></i></span>
+                <div class="difficulty">
+                  <div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div>
+                  <span style="margin-left:4px;">All Levels</span>
+                </div>
+              </div>
+              <div class="course-meta-item">
+                <span><i class="fas fa-certificate"></i></span>
+                <span>Certificate</span>
+              </div>
+            </div>
+          </div>
+          <div class="course-card-footer">
+            <div class="course-rating">
+              <div class="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+              <span class="rating-text">4.9 (2.5k)</span>
+            </div>
+            <button class="btn btn-primary btn-sm enroll-btn" id="enroll-c8">Enroll Now</button>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Load More -->
+      <div style="text-align:center;margin-top:50px;" class="reveal">
+        <p style="color:var(--gray-500);margin-bottom:20px;">Showing 8 of 100+ available courses</p>
+        <button class="btn btn-secondary btn-lg" id="loadMoreBtn">
+          <i class="fas fa-plus-circle"></i>
+          Load More Courses
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials section-padding" aria-labelledby="course-testimonials-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge" style="background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);">💬 Student Reviews</span>
+        <h2 id="course-testimonials-heading">What Our <span style="background:linear-gradient(135deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Students Are Saying</span></h2>
+        <p>Hear directly from the thousands of students who have transformed their careers.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"The Web Development course is absolutely the best I've found online. The projects are challenging but realistic, and the mentors are always available. Landed my first dev job 2 months after finishing!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">LK</div>
+            <div>
+              <div class="author-name">Lena Kowalski</div>
+              <div class="author-role">Junior Developer @ Shopify</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"I was completely lost with data science before LearnSphere. The course structure is brilliant — it builds concepts progressively and the instructor explains everything with real business examples."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AK</div>
+            <div>
+              <div class="author-name">Ahmed Al-Rashid</div>
+              <div class="author-role">Data Analyst @ PwC</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-rating">★★★★★</div>
+          <p class="testimonial-text">"The Career Development Bootcamp helped me land 3x more interviews. The resume rewrite alone was worth the entire course fee. I went from zero callbacks to multiple offers within 6 weeks!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">TO</div>
+            <div>
+              <div class="author-name">Tolu Oyelaran</div>
+              <div class="author-role">Product Manager @ Intercom</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== NEWSLETTER ===== -->
+  <section class="newsletter section-padding" id="newsletter" aria-label="Newsletter Signup">
+    <div class="container">
+      <div class="newsletter-inner reveal">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);margin-bottom:20px;">📬 New Courses Weekly</span>
+        <h2>Never Miss a New Course or Offer</h2>
+        <p>Subscribe and get notified when new courses drop, scholarships open, and exclusive discounts become available.</p>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <input type="email" id="newsletterEmail" placeholder="Your email address..." aria-label="Email for newsletter" required />
+          <button type="submit" class="btn">Notify Me</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <div class="logo-icon">L</div>
+            <span class="logo-text" style="color:white;">Learn<span>Sphere</span></span>
+          </a>
+          <p>Empowering students worldwide through smart, accessible, and expert-led education.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> About Us</a></li>
+            <li><a href="courses.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> All Courses</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Course Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#"><i class="fas fa-code" style="font-size:0.75rem;"></i> Web Development</a></li>
+            <li><a href="#"><i class="fas fa-brain" style="font-size:0.75rem;"></i> AI & Machine Learning</a></li>
+            <li><a href="#"><i class="fas fa-chart-bar" style="font-size:0.75rem;"></i> Data Science</a></li>
+            <li><a href="#"><i class="fas fa-shield-alt" style="font-size:0.75rem;"></i> Cyber Security</a></li>
+            <li><a href="#"><i class="fas fa-bullhorn" style="font-size:0.75rem;"></i> Digital Marketing</a></li>
+            <li><a href="#"><i class="fas fa-briefcase" style="font-size:0.75rem;"></i> Career Development</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p class="footer-newsletter-desc">Get weekly tips and exclusive course discounts.</p>
+          <form class="footer-newsletter-form" id="footerNewsletter" novalidate>
+            <input type="email" id="footerEmail" placeholder="Your email..." />
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 LearnSphere Academy. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+  <script>
+    // Extra Courses page interactivity
+    document.getElementById('loadMoreBtn')?.addEventListener('click', function() {
+      this.innerHTML = '<i class="fas fa-check"></i> You\'ve seen all courses! More coming soon.';
+      this.disabled = true;
+      this.style.opacity = '0.7';
+      showToastLocal('Stay tuned! New courses added every month. 🚀');
+    });
+
+    document.getElementById('followPathBtn')?.addEventListener('click', function() {
+      showToastLocal('Learning path saved! Check your dashboard to begin. 📚');
+    });
+
+    document.getElementById('courseSearchBtn')?.addEventListener('click', function() {
+      const q = document.getElementById('courseSearchInput')?.value;
+      if (q) showToastLocal(`Searching for "${q}"... Coming soon! 🔍`);
+    });
+
+    function showToastLocal(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.innerHTML = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.classList.add('show'), 10);
+      setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 3500);
+    }
+  </script>
+</body>
+</html>

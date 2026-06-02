@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — LearnSphere Academy</title>
+  <meta name="description" content="Learn about LearnSphere Academy's mission to make quality education accessible, our team of expert mentors, and our core values of innovation, accessibility, and excellence." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .timeline { position: relative; padding: 20px 0; }
+    .timeline::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(180deg, #2563EB, #7C3AED); transform: translateX(-50%); }
+    .timeline-item { display: flex; justify-content: flex-end; padding-right: calc(50% + 40px); margin-bottom: 40px; position: relative; }
+    .timeline-item:nth-child(even) { justify-content: flex-start; padding-right: 0; padding-left: calc(50% + 40px); }
+    .timeline-dot { position: absolute; left: 50%; top: 20px; width: 16px; height: 16px; background: var(--gradient-primary); border-radius: 50%; transform: translateX(-50%); border: 3px solid white; box-shadow: 0 0 0 3px rgba(37,99,235,0.2); }
+    .timeline-content { background: white; border: 1px solid #E5E7EB; border-radius: 16px; padding: 24px; max-width: 340px; box-shadow: 0 4px 16px rgba(37,99,235,0.08); }
+    .timeline-content h4 { font-size: 1rem; margin-bottom: 6px; }
+    .timeline-content .year { font-size: 0.8rem; color: var(--primary-blue); font-weight: 700; margin-bottom: 8px; }
+    .timeline-content p { font-size: 0.875rem; color: #6B7280; }
+    .partner-logos { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: center; }
+    .partner-logo { padding: 16px 28px; background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 12px; font-weight: 700; color: #6B7280; font-size: 1rem; transition: all 0.3s ease; }
+    .partner-logo:hover { background: var(--light-blue); color: var(--primary-blue); border-color: rgba(37,99,235,0.2); transform: translateY(-2px); }
+    @media (max-width: 768px) { .timeline::before { left: 20px; } .timeline-item, .timeline-item:nth-child(even) { justify-content: flex-start; padding-right: 0; padding-left: 56px; } .timeline-dot { left: 20px; } .timeline-content { max-width: 100%; } }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar" aria-label="Main Navigation">
+    <div class="container">
+      <div class="navbar-inner">
+        <a href="index.html" class="navbar-logo">
+          <div class="logo-icon">L</div>
+          <span class="logo-text">Learn<span>Sphere</span></span>
+        </a>
+        <ul class="navbar-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link active">About</a></li>
+          <li><a href="courses.html" class="nav-link">Courses</a></li>
+          <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="index.html#testimonials" class="nav-link">Testimonials</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="navbar-actions">
+          <button class="search-btn" id="searchToggle" aria-label="Search">
+            <i class="fas fa-search"></i>
+          </button>
+          <a href="courses.html" class="btn btn-secondary btn-sm">Browse Courses</a>
+          <a href="contact.html" class="btn btn-primary btn-sm">Join Now</a>
+        </div>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" class="mobile-nav-link">🏠 Home</a>
+    <a href="about.html" class="mobile-nav-link active">ℹ️ About Us</a>
+    <a href="courses.html" class="mobile-nav-link">📚 Courses</a>
+    <a href="contact.html" class="mobile-nav-link">📞 Contact</a>
+    <div class="mobile-nav-actions">
+      <a href="courses.html" class="btn btn-secondary" style="justify-content:center;">Browse Courses</a>
+      <a href="contact.html" class="btn btn-primary" style="justify-content:center;">Join Now</a>
+    </div>
+  </nav>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <i class="fas fa-search" style="color:#9CA3AF;padding-left:8px;"></i>
+      <input type="text" id="searchInput" placeholder="Search courses, topics, skills..." />
+      <button class="search-close" id="searchClose"><i class="fas fa-times"></i></button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero" aria-labelledby="about-hero-heading">
+    <div class="hero-bg-orb hero-bg-orb-1"></div>
+    <div class="hero-bg-orb hero-bg-orb-2"></div>
+    <div class="container">
+      <div class="page-hero-content reveal">
+        <span class="badge" style="background:rgba(255,255,255,0.15);color:white;border:1px solid rgba(255,255,255,0.3);margin-bottom:20px;">
+          <i class="fas fa-info-circle"></i> About LearnSphere
+        </span>
+        <h1 id="about-hero-heading">Building a World Where <br><span style="background:linear-gradient(135deg,#A78BFA,#67E8F9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Education Has No Limits</span></h1>
+        <p>We believe every student deserves access to world-class education. Learn about our story, mission, and the team that makes it possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MISSION & VISION ===== -->
+  <section class="section-padding" aria-labelledby="mission-heading">
+    <div class="container">
+      <div class="mission-grid">
+        <div class="mission-content reveal">
+          <span class="badge badge-primary" style="margin-bottom:16px;"><i class="fas fa-bullseye"></i> Our Mission</span>
+          <h2 id="mission-heading">Making Quality Education <span class="text-gradient">Accessible to Everyone</span></h2>
+          <p>Founded in 2020, LearnSphere Academy was born from a simple but powerful belief: that where you grow up or how much money you have should never determine whether you get to learn and grow.</p>
+          <p>We've built a platform that brings together the world's best educators and the most motivated learners — creating an environment where skills meet opportunity, and ambition meets achievement.</p>
+          <p>From small towns to major cities, from fresh graduates to career changers, LearnSphere Academy has helped over 10,000 students unlock their potential and achieve their goals.</p>
+
+          <div class="values-grid" style="margin-top:32px;">
+            <div class="value-item">
+              <div class="value-icon">💡</div>
+              <div class="value-text">
+                <h4>Innovation</h4>
+                <p>Always evolving our teaching methods with the latest technology</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🌍</div>
+              <div class="value-text">
+                <h4>Accessibility</h4>
+                <p>Removing barriers so education reaches every corner of the world</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">⭐</div>
+              <div class="value-text">
+                <h4>Excellence</h4>
+                <p>Uncompromising standards in curriculum quality and delivery</p>
+              </div>
+            </div>
+            <div class="value-item">
+              <div class="value-icon">📖</div>
+              <div class="value-text">
+                <h4>Lifelong Learning</h4>
+                <p>Fostering a growth mindset that lasts beyond any single course</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-2" style="display:flex;align-items:center;">
+          <div style="border-radius:24px;overflow:hidden;box-shadow:0 20px 60px rgba(37,99,235,0.2);border:2px solid rgba(37,99,235,0.1);">
+            <img src="images/about_illustration.png" alt="About LearnSphere Academy — Global Learning Community" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION BANNER ===== -->
+  <section style="padding:80px 0;background:linear-gradient(135deg,#EFF6FF,#F5F3FF);" aria-label="Our Vision">
+    <div class="container">
+      <div style="text-align:center;max-width:800px;margin:0 auto;" class="reveal">
+        <span class="badge badge-blue" style="margin-bottom:20px;"><i class="fas fa-eye"></i> Our Vision</span>
+        <h2>Build <span class="text-gradient">Future-Ready Learners</span> for a Digital World</h2>
+        <p style="font-size:1.1rem;margin-top:16px;max-width:620px;margin-left:auto;margin-right:auto;">
+          We envision a world where every person has the skills and confidence to thrive in the digital economy. By 2030, we aim to empower 1 million students across 50 countries through accessible, world-class education.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px;">
+          <div style="text-align:center;padding:28px;background:white;border-radius:16px;border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(37,99,235,0.08);">
+            <div style="font-size:2.5rem;margin-bottom:12px;">🌍</div>
+            <h3 style="font-size:1rem;margin-bottom:6px;">Global Reach</h3>
+            <p style="font-size:0.875rem;">Students learning from 65+ countries</p>
+          </div>
+          <div style="text-align:center;padding:28px;background:white;border-radius:16px;border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(37,99,235,0.08);">
+            <div style="font-size:2.5rem;margin-bottom:12px;">🤝</div>
+            <h3 style="font-size:1rem;margin-bottom:6px;">Industry Partners</h3>
+            <p style="font-size:0.875rem;">500+ companies hiring our graduates</p>
+          </div>
+          <div style="text-align:center;padding:28px;background:white;border-radius:16px;border:1px solid #E5E7EB;box-shadow:0 4px 16px rgba(37,99,235,0.08);">
+            <div style="font-size:2.5rem;margin-bottom:12px;">🎓</div>
+            <h3 style="font-size:1rem;margin-bottom:6px;">Certifications Issued</h3>
+            <p style="font-size:0.875rem;">25,000+ certificates awarded worldwide</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OUR JOURNEY ===== -->
+  <section class="section-padding" style="background:#F9FAFB;" aria-labelledby="journey-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-primary"><i class="fas fa-road"></i> Our Journey</span>
+        <h2 id="journey-heading">From Idea to <span class="text-gradient">Global Platform</span></h2>
+        <p>Every great platform starts with a single step. Here's how LearnSphere grew into what it is today.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="year">🚀 2020 — Founded</div>
+            <h4>LearnSphere Academy Launches</h4>
+            <p>Started with 5 courses and 200 beta students. Our first cohort had a 98% completion rate, proving the model worked.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="year">📈 2021 — Growth</div>
+            <h4>1,000+ Students Enrolled</h4>
+            <p>Added 20 new courses, launched our mentorship program, and received $2M in seed funding from EdTech investors.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="year">🌍 2022 — Global Expansion</div>
+            <h4>Reached 25 Countries</h4>
+            <p>Launched multi-language support, scholarships for underserved communities, and our first corporate partnerships.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="year">🤖 2023 — AI Integration</div>
+            <h4>Personalized Learning Paths</h4>
+            <p>Introduced AI-powered course recommendations and adaptive assessments, boosting completion rates by 40%.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <div class="year">🏆 2024 — Award-Winning</div>
+            <h4>Best EdTech Platform 2024</h4>
+            <p>Recognized by Forbes Education and named one of the Top 10 Online Learning Platforms globally. 10,000+ students milestone reached!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEAM SECTION ===== -->
+  <section class="section-padding" id="team" aria-labelledby="team-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-blue"><i class="fas fa-users"></i> Meet the Team</span>
+        <h2 id="team-heading">Expert Mentors Who <span class="text-gradient">Inspire Excellence</span></h2>
+        <p>Our instructors aren't just teachers — they're industry practitioners who bring real-world experience to every lesson.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="team-card reveal" id="mentor-1">
+          <div class="team-avatar">
+            <div class="team-avatar-inner">👨‍💻</div>
+          </div>
+          <h3>Dr. Arjun Sharma</h3>
+          <p class="team-role">Lead Instructor — Web Development</p>
+          <p class="team-desc">Former Senior Engineer at Google with 12 years of experience. Specializes in full-stack development and system design.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#2563EB;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#2563EB;font-size:0.9rem;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" style="color:#2563EB;font-size:0.9rem;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-1" id="mentor-2">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#4F46E5,#7C3AED);">👩‍🔬</div>
+          </div>
+          <h3>Dr. Amara Diallo</h3>
+          <p class="team-role">Head of AI & Machine Learning</p>
+          <p class="team-desc">PhD in Machine Learning from MIT. Ex-Research Scientist at DeepMind. Published 30+ papers on neural networks.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#7C3AED;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#7C3AED;font-size:0.9rem;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" style="color:#7C3AED;font-size:0.9rem;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-2" id="mentor-3">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#065F46,#10B981);">👨‍📊</div>
+          </div>
+          <h3>Marcus Johnson</h3>
+          <p class="team-role">Senior Data Science Instructor</p>
+          <p class="team-desc">10 years at Amazon as Principal Data Scientist. Helped launch AWS analytics products used by millions of businesses.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#059669;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#059669;font-size:0.9rem;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" style="color:#059669;font-size:0.9rem;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-3" id="mentor-4">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#9D174D,#EC4899);">👩‍💼</div>
+          </div>
+          <h3>Sofia Martinez</h3>
+          <p class="team-role">Career Development Coach</p>
+          <p class="team-desc">Talent Executive at Microsoft for 8 years. Has helped 2,000+ students land their dream jobs through career coaching.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#DB2777;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#DB2777;font-size:0.9rem;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" style="color:#DB2777;font-size:0.9rem;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal" id="mentor-5">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#92400E,#D97706);">👨‍🔒</div>
+          </div>
+          <h3>Ryan Chen</h3>
+          <p class="team-role">Cyber Security Expert</p>
+          <p class="team-desc">CISSP-certified security professional. Former penetration tester for Fortune 500 companies. 15 years of field experience.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#D97706;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#D97706;font-size:0.9rem;" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-1" id="mentor-6">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#1D4ED8,#06B6D4);">👩‍🎨</div>
+          </div>
+          <h3>Priya Kapoor</h3>
+          <p class="team-role">Digital Marketing Lead</p>
+          <p class="team-desc">Built and scaled marketing for 3 startups to 8-figure revenue. Brand strategist with deep expertise in growth marketing.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#0369A1;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#0369A1;font-size:0.9rem;" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-2" id="mentor-7">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#5B21B6,#8B5CF6);">👨‍🗣️</div>
+          </div>
+          <h3>James Okafor</h3>
+          <p class="team-role">Communication Skills Coach</p>
+          <p class="team-desc">Executive coach and TEDx speaker. Has trained C-suite executives at Netflix, LinkedIn, and Twitter in executive presence.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#7C3AED;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#7C3AED;font-size:0.9rem;" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <div class="team-card reveal reveal-delay-3" id="mentor-8">
+          <div class="team-avatar">
+            <div class="team-avatar-inner" style="background:linear-gradient(135deg,#0F766E,#14B8A6);">👩‍🏢</div>
+          </div>
+          <h3>Nadia Rahman</h3>
+          <p class="team-role">CEO & Co-Founder</p>
+          <p class="team-desc">Former VP of Education at Coursera. Passionate advocate for accessible learning. Holds MBA from Harvard Business School.</p>
+          <div style="display:flex;gap:8px;justify-content:center;margin-top:14px;">
+            <a href="#" style="color:#0F766E;font-size:0.9rem;" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            <a href="#" style="color:#0F766E;font-size:0.9rem;" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HIRING PARTNERS ===== -->
+  <section style="padding:80px 0;background:#F9FAFB;" aria-labelledby="partners-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="badge badge-blue"><i class="fas fa-handshake"></i> Hiring Partners</span>
+        <h2 id="partners-heading">Our Graduates Work at <span class="text-gradient">Top Companies</span></h2>
+        <p>LearnSphere Academy alumni are making an impact at the world's most innovative organizations.</p>
+      </div>
+      <div class="partner-logos reveal">
+        <div class="partner-logo">Google</div>
+        <div class="partner-logo">Microsoft</div>
+        <div class="partner-logo">Amazon</div>
+        <div class="partner-logo">Meta</div>
+        <div class="partner-logo">Netflix</div>
+        <div class="partner-logo">Airbnb</div>
+        <div class="partner-logo">Stripe</div>
+        <div class="partner-logo">Shopify</div>
+        <div class="partner-logo">Deloitte</div>
+        <div class="partner-logo">IBM</div>
+        <div class="partner-logo">Tesla</div>
+        <div class="partner-logo">Spotify</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section style="padding:100px 0;background:var(--gradient-primary);position:relative;overflow:hidden;" aria-label="Call to Action">
+    <div class="hero-bg-orb" style="width:400px;height:400px;background:radial-gradient(circle,rgba(255,255,255,0.1),transparent);top:-100px;right:-100px;"></div>
+    <div class="container">
+      <div style="text-align:center;max-width:600px;margin:0 auto;position:relative;z-index:1;" class="reveal">
+        <h2 style="color:white;margin-bottom:16px;">Ready to Start Your Learning Journey?</h2>
+        <p style="color:rgba(255,255,255,0.8);margin-bottom:32px;font-size:1.05rem;">Join 10,000+ students transforming their careers with LearnSphere Academy. Start free today.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+          <a href="courses.html" class="btn btn-primary btn-lg" style="background:white;color:#2563EB;box-shadow:0 4px 20px rgba(255,255,255,0.3);" id="aboutCTA1">
+            <i class="fas fa-compass"></i> Explore Courses
+          </a>
+          <a href="contact.html" class="btn btn-outline-white btn-lg" id="aboutCTA2">
+            <i class="fas fa-comments"></i> Talk to Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="navbar-logo">
+            <div class="logo-icon">L</div>
+            <span class="logo-text" style="color:white;">Learn<span>Sphere</span></span>
+          </a>
+          <p>Empowering students worldwide through smart, accessible, and expert-led education.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Home</a></li>
+            <li><a href="about.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> About Us</a></li>
+            <li><a href="courses.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> All Courses</a></li>
+            <li><a href="contact.html"><i class="fas fa-chevron-right" style="font-size:0.7rem;"></i> Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Top Courses</h4>
+          <ul class="footer-links">
+            <li><a href="courses.html"><i class="fas fa-code" style="font-size:0.75rem;"></i> Web Development</a></li>
+            <li><a href="courses.html"><i class="fas fa-brain" style="font-size:0.75rem;"></i> AI & Machine Learning</a></li>
+            <li><a href="courses.html"><i class="fas fa-chart-bar" style="font-size:0.75rem;"></i> Data Science</a></li>
+            <li><a href="courses.html"><i class="fas fa-shield-alt" style="font-size:0.75rem;"></i> Cyber Security</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Newsletter</h4>
+          <p class="footer-newsletter-desc">Get weekly learning tips and exclusive offers.</p>
+          <form class="footer-newsletter-form" id="footerNewsletter">
+            <input type="email" id="footerEmail" placeholder="Your email..." />
+            <button type="submit">Go</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 LearnSphere Academy. All rights reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
